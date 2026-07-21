@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Tintero — Eurocolor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f5f4f0;min-height:100vh;padding:2rem 1rem}
+.form-wrap{max-width:680px;margin:0 auto;padding-bottom:4rem}
+.form-header{background:#fff;border-radius:16px;padding:1.75rem 1.5rem 1.5rem;margin-bottom:1rem;border:0.5px solid #e0dfd8}
+.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.logo-dot{width:10px;height:10px;background:#1D9E75;border-radius:50%}
+.logo-name{font-size:13px;font-weight:500;color:#1D9E75;letter-spacing:0.5px}
+.form-title{font-size:22px;font-weight:500;color:#1a1a18;letter-spacing:-0.5px;margin-bottom:4px}
+.form-sub{font-size:13px;color:#888780}
+.section{background:#fff;border:0.5px solid #e0dfd8;border-radius:16px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.section-title{font-size:11px;font-weight:500;color:#888780;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid #e0dfd8}
+.field{margin-bottom:1rem}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;color:#5F5E5A;margin-bottom:6px;font-weight:500}
+.req{color:#E24B4A}
+.field input,.field textarea,.field select{width:100%;font-family:'DM Sans',sans-serif;font-size:14px;color:#1a1a18;background:#f9f8f5;border:0.5px solid #D3D1C7;border-radius:10px;padding:10px 13px;outline:none;transition:border-color 0.15s,background 0.15s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#1D9E75;background:#fff;box-shadow:0 0 0 3px rgba(29,158,117,0.08)}
+.field input.error,.field select.error,.field textarea.error{border-color:#E24B4A !important;background:#fff8f8 !important}
+.field textarea{resize:vertical;min-height:90px;line-height:1.6}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-color:#f9f8f5}
+.field-error-msg{font-size:11px;color:#E24B4A;margin-top:4px;display:none}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.field-row{grid-template-columns:1fr}}
+.radio-group{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rchip{display:flex;align-items:center;gap:9px;padding:9px 12px;border:0.5px solid #e0dfd8;border-radius:10px;cursor:pointer;font-size:13px;color:#2C2C2A;background:#f9f8f5;user-select:none;transition:all 0.12s}
+.rchip:hover{border-color:#1D9E75;background:#f0faf6}
+.rchip.on{border-color:#1D9E75;background:#E1F5EE;color:#085041}
+.rchip-dot{width:17px;height:17px;border:1.5px solid #D3D1C7;border-radius:50%;flex-shrink:0;background:#fff;transition:all 0.12s}
+.rchip.on .rchip-dot{border-color:#1D9E75;border-width:5px}
+.validation-banner{display:none;background:#FCEBEB;color:#A32D2D;border:0.5px solid #F7C1C1;border-radius:10px;padding:11px 15px;font-size:13px;margin-bottom:12px;text-align:center}
+.submit-btn{width:100%;padding:14px;background:#1D9E75;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:1.5rem;display:flex;align-items:center;justify-content:center;gap:9px;transition:background 0.15s}
+.submit-btn:hover{background:#0F6E56}
+.submit-btn:disabled{background:#9FE1CB;cursor:not-allowed}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{display:none;background:#FCEBEB;color:#A32D2D;border:0.5px solid #F7C1C1;border-radius:10px;padding:11px 15px;font-size:13px;margin-top:12px;text-align:center}
+.ok-wrap{display:none;text-align:center;padding:4rem 2rem;background:#fff;border:0.5px solid #e0dfd8;border-radius:16px}
+.ok-icon{width:56px;height:56px;background:#E1F5EE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.ok-title{font-size:18px;font-weight:500;color:#1a1a18;margin-bottom:6px}
+.ok-sub{font-size:13px;color:#888780;margin-bottom:1.5rem}
+.ok-btn{padding:10px 22px;background:none;border:0.5px solid #D3D1C7;border-radius:10px;font-size:13px;color:#5F5E5A;cursor:pointer;font-family:'DM Sans',sans-serif}
+</style>
+</head>
+<body>
+<div class="form-wrap">
+  <div class="form-header">
+    <div class="logo-row"><div class="logo-dot"></div><div class="logo-name">EUROCOLOR PANAMÁ</div></div>
+    <div class="form-title">Reporte Tintero</div>
+    <div class="form-sub">Campos marcados con * son obligatorios</div>
+  </div>
+
+  <div id="fc">
+    <div class="section">
+      <div class="section-title">Información del servicio</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Fecha <span class="req">*</span></label>
+          <input type="date" id="f_fecha">
+          <div class="field-error-msg" id="e_fecha">Campo obligatorio</div>
+        </div>
+        <div class="field">
+          <label>Tintero <span class="req">*</span></label>
+          <select id="f_tintero">
+            <option value="">Seleccionar...</option>
+            <option>Abdiel</option>
+            <option>Luis</option>
+            <option>Manuel</option>
+          </select>
+          <div class="field-error-msg" id="e_tintero">Campo obligatorio</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Cliente / Taller <span class="req">*</span></label>
+        <input type="text" id="f_cliente" placeholder="Nombre del taller o cliente">
+        <div class="field-error-msg" id="e_cliente">Campo obligatorio</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Datos del vehículo</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Código de color <span class="req">*</span></label>
+          <input type="text" id="f_codigo" placeholder="Ej. NH-578">
+          <div class="field-error-msg" id="e_codigo">Campo obligatorio</div>
+        </div>
+        <div class="field">
+          <label>Marca <span class="req">*</span></label>
+          <input type="text" id="f_marca" placeholder="Ej. Toyota, Honda">
+          <div class="field-error-msg" id="e_marca">Campo obligatorio</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Modelo <span class="req">*</span></label>
+          <input type="text" id="f_modelo" placeholder="Ej. Corolla, Civic">
+          <div class="field-error-msg" id="e_modelo">Campo obligatorio</div>
+        </div>
+        <div class="field">
+          <label>Año <span class="req">*</span></label>
+          <input type="number" id="f_anio" placeholder="Ej. 2022" min="1990" max="2030">
+          <div class="field-error-msg" id="e_anio">Campo obligatorio</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>¿Es repintado? <span class="req">*</span></label>
+        <div class="radio-group" id="repintado-grid"></div>
+        <div class="field-error-msg" id="e_repintado">Selecciona una opción</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Motivo del ajuste</div>
+      <div class="field">
+        <label>Descripción del motivo <span class="req">*</span></label>
+        <textarea id="f_motivo" rows="5" placeholder="Describe detalladamente el motivo del ajuste de color..."></textarea>
+        <div class="field-error-msg" id="e_motivo">Campo obligatorio</div>
+      </div>
+    </div>
+
+    <div class="validation-banner" id="val-banner">Por favor completa todos los campos obligatorios</div>
+    <button class="submit-btn" id="submit-btn">
+      <div class="spinner" id="spinner"></div>
+      <span id="btn-text">Enviar reporte</span>
+    </button>
+    <div class="err" id="err-msg">Hubo un error al enviar. Verifica tu conexión e intenta de nuevo.</div>
+  </div>
+
+  <div class="ok-wrap" id="ok-msg">
+    <div class="ok-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ok-title">Reporte enviado correctamente</div>
+    <div class="ok-sub">Los datos fueron registrados en Google Sheets.</div>
+    <button class="ok-btn" id="new-btn">Nuevo reporte</button>
+  </div>
+</div>
+
+<script>
+var SHEET_URL='https://script.google.com/macros/s/AKfycby1OQTXvnbbezBXm5G-vlcgteJ_224Bn2eoIA3CKaiQm542dWv8PtSLzqVEfIHbGT8o/exec';
+
+function buildRadio(cid,items,group){
+  var c=document.getElementById(cid);
+  items.forEach(function(label){
+    var d=document.createElement('div');
+    d.className='rchip';d.dataset.val=label;d.dataset.group=group;
+    d.innerHTML='<div class="rchip-dot"></div><span>'+label+'</span>';
+    d.addEventListener('click',function(){
+      c.querySelectorAll('.rchip').forEach(function(x){x.classList.remove('on');});
+      this.classList.add('on');
+      document.getElementById('e_repintado').style.display='none';
+    });
+    c.appendChild(d);
+  });
+}
+buildRadio('repintado-grid',['Sí','No'],'repintado');
+
+function g(id){return document.getElementById(id).value;}
+
+function showErr(id){
+  var el=document.getElementById(id);if(el)el.classList.add('error');
+  var em=document.getElementById('e_'+id.replace('f_',''));if(em)em.style.display='block';
+}
+function clearErr(id){
+  var el=document.getElementById(id);if(el)el.classList.remove('error');
+  var em=document.getElementById('e_'+id.replace('f_',''));if(em)em.style.display='none';
+}
+
+['fecha','tintero','cliente','codigo','marca','modelo','anio','motivo'].forEach(function(id){
+  var el=document.getElementById('f_'+id);
+  if(el){
+    el.addEventListener('input',function(){clearErr('f_'+id);});
+    el.addEventListener('change',function(){clearErr('f_'+id);});
+  }
+});
+
+document.getElementById('submit-btn').addEventListener('click',function(){
+  var valid=true;
+  ['fecha','tintero','cliente','codigo','marca','modelo','anio','motivo'].forEach(function(id){
+    if(!g('f_'+id)){showErr('f_'+id);valid=false;}
+    else clearErr('f_'+id);
+  });
+  var repintado=document.querySelector('.rchip.on[data-group="repintado"]');
+  if(!repintado){document.getElementById('e_repintado').style.display='block';valid=false;}
+
+  if(!valid){
+    document.getElementById('val-banner').style.display='block';
+    document.querySelector('.error').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  document.getElementById('val-banner').style.display='none';
+  var btn=document.getElementById('submit-btn');
+  btn.disabled=true;
+  document.getElementById('spinner').style.display='block';
+  document.getElementById('btn-text').textContent='Enviando...';
+  document.getElementById('err-msg').style.display='none';
+
+  var payload={
+    fecha:       g('f_fecha'),
+    tintero:     g('f_tintero'),
+    cliente:     g('f_cliente'),
+    codigoColor: g('f_codigo'),
+    marca:       g('f_marca'),
+    modelo:      g('f_modelo'),
+    anio:        g('f_anio'),
+    repintado:   repintado.dataset.val,
+    motivo:      g('f_motivo')
+  };
+
+  fetch(SHEET_URL,{method:'POST',body:JSON.stringify(payload)})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d.status==='ok'){
+        document.getElementById('fc').style.display='none';
+        document.getElementById('ok-msg').style.display='block';
+      } else throw new Error();
+    })
+    .catch(function(){
+      document.getElementById('err-msg').style.display='block';
+      btn.disabled=false;
+      document.getElementById('spinner').style.display='none';
+      document.getElementById('btn-text').textContent='Enviar reporte';
+    });
+});
+
+document.getElementById('new-btn').addEventListener('click',function(){
+  document.getElementById('fc').style.display='block';
+  document.getElementById('ok-msg').style.display='none';
+  document.querySelectorAll('input[type=text],input[type=number],textarea').forEach(function(el){el.value='';});
+  document.querySelectorAll('input[type=date]').forEach(function(el){el.value='';});
+  document.querySelectorAll('select').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('.rchip.on').forEach(function(el){el.classList.remove('on');});
+  document.querySelectorAll('.error').forEach(function(el){el.classList.remove('error');});
+  document.querySelectorAll('.field-error-msg,.validation-banner').forEach(function(el){el.style.display='none';});
+  document.getElementById('submit-btn').disabled=false;
+  document.getElementById('spinner').style.display='none';
+  document.getElementById('btn-text').textContent='Enviar reporte';
+  document.getElementById('f_fecha').valueAsDate=new Date();
+});
+
+document.getElementById('f_fecha').valueAsDate=new Date();
+</script>
+</body>
+</html>
